@@ -1,0 +1,6 @@
+staffID,staffLName,staffFName,staffRole,staffDateHired,staffStatus
+ST001,Ackerman,Levi,Store Manager,2021-03-01,Active
+ST002,Hatake,Kakashi,Cashier,2022-06-15,Active
+ST003,Spiegel,Spike,Inventory Clerk,2022-09-01,Active
+ST004,Tsukino,Usagi,Cashier,2023-01-10,Active
+ST005,Mustang,Roy,Shift Supervisor,2021-11-20,Active

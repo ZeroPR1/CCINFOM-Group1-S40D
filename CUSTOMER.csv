@@ -1,0 +1,9 @@
+customerNum,customerLName,customerFName,customerEmail,customerRegisterDate
+C001,Simpson,Homer,homer.simpson@email.com,2023-01-15
+C002,SquarePants,SpongeBob,spongebob.sp@email.com,2023-02-10
+C003,Mouse,Mickey,mickey.mouse@email.com,2023-03-05
+C004,Bunny,Bugs,bugs.bunny@email.com,2023-04-20
+C005,Griffin,Peter,peter.griffin@email.com,2023-05-12
+C006,Blake,Daphne,daphne.blake@email.com,2023-06-18
+C007,Fry,Philip,philip.fry@email.com,2023-07-22
+C008,Brown,Charlie,charlie.brown@email.com,2023-08-30
