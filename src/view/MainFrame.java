@@ -10,6 +10,8 @@ import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
+import java.awt.Image;
+import java.io.File;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -17,6 +19,7 @@ import java.util.Set;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -98,8 +101,24 @@ public class MainFrame extends JFrame {
     JPanel sidebar = new JPanel();
     sidebar.setLayout(new BoxLayout(sidebar, BoxLayout.Y_AXIS));
     sidebar.setBackground(UiUtil.SIDEBAR);
-    sidebar.setBorder(BorderFactory.createEmptyBorder(16, 10, 16, 10));
-    sidebar.setPreferredSize(new Dimension(190, 0));
+    sidebar.setBorder(BorderFactory.createEmptyBorder(16, 12, 16, 12));
+    sidebar.setPreferredSize(new Dimension(220, 0));
+
+    File logoFile = new File("images/logo.png");
+    if (logoFile.exists()) {
+      ImageIcon raw = new ImageIcon(logoFile.getAbsolutePath());
+      int targetW = 190;
+      int targetH = (raw.getIconHeight() * targetW) / Math.max(1, raw.getIconWidth());
+      if (targetH > 140) {
+        targetH = 140;
+        targetW = (raw.getIconWidth() * targetH) / Math.max(1, raw.getIconHeight());
+      }
+      Image scaled = raw.getImage().getScaledInstance(targetW, targetH, Image.SCALE_SMOOTH);
+      JLabel logoLabel = new JLabel(new ImageIcon(scaled));
+      logoLabel.setAlignmentX(LEFT_ALIGNMENT);
+      sidebar.add(logoLabel);
+      sidebar.add(Box.createVerticalStrut(12));
+    }
 
     JLabel brand = new JLabel("Media Store");
     brand.setForeground(Color.WHITE);
